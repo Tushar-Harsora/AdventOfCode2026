@@ -18,9 +18,10 @@ cd $latest_day_folder || { echo "Directory 'Day1' not found!"; exit 1; }
 source_file="${arg}.cpp"
 output_binary="${arg}"
 
-export LDFLAGS="-L/usr/local/opt/libomp/lib"
-export CPPFLAGS="-I/usr/local/opt/libomp/include"
-clang++ -std=c++20 -fsanitize=undefined -g -Wall -Xpreprocessor -fopenmp "$source_file" -o "$output_binary" -lomp $(echo ${LDFLAGS})
+# export LDFLAGS="-L/usr/local/opt/libomp/lib"
+# export CPPFLAGS="-I/usr/local/opt/libomp/include"
+# echo $(pwd)
+g++ -std=c++20 -fsanitize=undefined -g -Wall -Xpreprocessor -fopenmp -o "$output_binary" "$source_file" -lomp
 # clang++ -std=c++20 -fsanitize=undefined -O2 -march=native -Wall -Xpreprocessor -fopenmp "$source_file" -o "$output_binary" -lomp $(echo ${LDFLAGS})
 
 if [ $? -eq 0 ]; then
