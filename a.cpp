@@ -12,12 +12,12 @@ void solve() {
 }
 
 int main() {
-  ios::sync_with_stdio(false);
-  cin.tie(nullptr);
-  int t = 1;
+	ios::sync_with_stdio(false);
+	cin.tie(nullptr);
+	int t = 1;
 #if 0
-  cin >> t;
+	cin >> t;
 #endif
-  while (t--)
-    solve();
+	while (t--)
+		solve();
 }
